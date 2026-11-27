@@ -45,6 +45,11 @@ const config: Config = {
         hairline: '#e3e9f1',
         wash: '#f6f9fc',
         ok: { DEFAULT: '#17a34a', wash: '#e9f8ef' },
+
+        /* Secondary accent for the Califyai-style layer. Azure stays the
+           brand colour; iris is what the highlight chip and the gradient
+           buttons lean on, the way the reference site uses indigo. */
+        iris: { DEFAULT: '#6366f1', deep: '#4f46e5', wash: '#eef1ff' },
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
@@ -67,8 +72,13 @@ const config: Config = {
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'scroll-cue': 'scrollCue 1.8s ease-in-out infinite',
+        marquee: 'marquee 38s linear infinite',
       },
       keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
         fadeIn: {
           '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },

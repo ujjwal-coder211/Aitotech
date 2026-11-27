@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import PageShell from '@/components/ap/PageShell';
-import HomeHero from '@/components/ap/HomeHero';
+import CxShell from '@/components/cx/CxShell';
+import CxHero from '@/components/cx/CxHero';
 import ProblemSection from '@/components/ap/ProblemSection';
 import ServicesOverview from '@/components/ap/ServicesOverview';
 import GrowthSection from '@/components/ap/GrowthSection';
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <PageShell>
-      <HomeHero />
+    <CxShell>
+      <CxHero />
       <ProblemSection />
       <ServicesOverview />
       <GrowthSection />
@@ -29,6 +29,6 @@ export default function HomePage() {
       <WhySection />
       <ProcessSection />
       <FinalCta />
-    </PageShell>
+    </CxShell>
   );
 }

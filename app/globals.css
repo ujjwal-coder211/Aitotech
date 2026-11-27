@@ -353,3 +353,101 @@ body {
     transition: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Califyai-style layer (.cx-*)
+   ───────────────────────────────────────────────────────────────────
+   A second visual language layered over .ap-*, not a replacement: the
+   two coexist while pages migrate across. Where .ap-* is square and
+   corporate, this one is soft and airy — pill shapes, big tight
+   headlines, a highlight chip on the phrase that matters, and a lot of
+   white space, the way the reference sites read.
+
+   Azure stays the brand colour. Iris only appears on the highlight chip
+   and the gradient CTA, so the palette gains a lift without becoming
+   somebody else's.
+   ═══════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* the floating pill navbar */
+  .cx-nav {
+    @apply mx-auto flex h-[62px] w-full max-w-[1120px] items-center gap-6 rounded-full border border-white/70 bg-white/85 px-3 pl-5 shadow-[0_10px_40px_-18px_rgba(13,33,84,0.28)] backdrop-blur-xl;
+  }
+
+  /* small outlined pill used as a section eyebrow — "The Problem" */
+  .cx-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-[7px] text-[13px] font-semibold text-quiet;
+  }
+
+  /* the trust strip above the headline */
+  .cx-pill {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-hairline bg-white/80 py-[7px] pl-2.5 pr-4 text-[13.5px] font-medium text-quiet backdrop-blur;
+  }
+
+  /* huge, tight, balanced display heading */
+  .cx-h1 {
+    @apply font-heading text-[clamp(38px,6.2vw,76px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink;
+    text-wrap: balance;
+  }
+  .cx-h2 {
+    @apply font-heading text-[clamp(28px,4.2vw,50px)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink;
+    text-wrap: balance;
+  }
+
+  /* the highlighted phrase inside a headline */
+  .cx-mark {
+    @apply inline-block rounded-[14px] bg-gradient-to-br from-iris to-iris-deep px-3.5 pb-1 pt-0.5 text-white;
+    transform: rotate(-1.2deg);
+  }
+
+  /* gradient pill CTA */
+  .cx-btn {
+    @apply inline-flex h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 text-[15.5px] font-semibold transition-[transform,box-shadow,background-color] duration-200;
+  }
+  .cx-btn:hover {
+    @apply -translate-y-0.5;
+  }
+  .cx-btn:active {
+    @apply translate-y-0;
+  }
+  .cx-btn-grad {
+    @apply bg-gradient-to-r from-azure to-iris text-white shadow-[0_14px_34px_-12px_rgba(79,70,229,0.55)];
+  }
+  .cx-btn-grad:hover {
+    @apply shadow-[0_18px_42px_-12px_rgba(79,70,229,0.65)];
+  }
+  .cx-btn-plain {
+    @apply border border-hairline bg-white text-ink;
+  }
+  .cx-btn-plain:hover {
+    @apply border-[#c7d3e3];
+  }
+
+  /* the checkmark row under the hero CTA */
+  .cx-check {
+    @apply inline-flex items-center gap-2 text-[14px] font-medium text-quiet;
+  }
+
+  /* soft card used across the new sections */
+  .cx-card {
+    @apply rounded-[22px] border border-hairline bg-white shadow-[0_2px_10px_-6px_rgba(13,33,84,0.08)];
+  }
+
+  /* marquee track — duplicate the children so -50% loops seamlessly */
+  .cx-marquee {
+    @apply flex w-max gap-4 animate-marquee;
+  }
+  .cx-marquee-mask {
+    @apply relative overflow-hidden;
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-marquee {
+    animation: none;
+  }
+  .cx-mark {
+    transform: none;
+  }
+}
