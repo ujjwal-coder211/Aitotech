@@ -32,7 +32,12 @@ const orgJsonLd = [
       postalCode: '110059',
       addressCountry: 'IN',
     },
-    sameAs: [site.social.github, site.social.linkedin, site.social.instagram].filter(Boolean),
+    sameAs: [
+      site.social.linkedin,
+      site.social.instagram,
+      site.social.youtube,
+      site.social.facebook,
+    ].filter(Boolean),
   },
   {
     '@context': 'https://schema.org',

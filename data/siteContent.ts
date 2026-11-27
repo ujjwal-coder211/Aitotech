@@ -32,14 +32,14 @@ export const site = {
     initials: 'UC',
   },
   social: {
-    // Handles confirmed by founder (2026-08)
+    // Handles confirmed by founder (2026-08, YouTube + Facebook added 2026-11)
     instagram: 'https://www.instagram.com/aitotech.in',
-    facebook: '',
+    facebook: 'https://www.facebook.com/profile.php?id=61597032807798',
     x: '',
     linkedin: 'https://www.linkedin.com/company/aitotech',
     discord: '',
-    youtube: '',
-    github: 'https://github.com/ujjwal-coder211',
+    youtube: 'https://www.youtube.com/@Aitotechsolutions',
+    // No GitHub: it pointed at a personal account, not the business.
   },
   map: {
     lat: 28.7041,
