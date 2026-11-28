@@ -3,12 +3,13 @@ import { faqs } from '@/data/faq';
 import CxShell from '@/components/cx/CxShell';
 import CxHero from '@/components/cx/CxHero';
 import ProblemSection from '@/components/ap/ProblemSection';
-import ServicesOverview from '@/components/ap/ServicesOverview';
 import GrowthSection from '@/components/ap/GrowthSection';
 import IndustriesSection from '@/components/ap/IndustriesSection';
 import FeaturedSection from '@/components/ap/FeaturedSection';
 import WhySection from '@/components/ap/WhySection';
 import ProcessSection from '@/components/ap/ProcessSection';
+import BuildPicker from '@/components/cx/BuildPicker';
+import StackMarquee from '@/components/cx/StackMarquee';
 import FaqSection from '@/components/cx/FaqSection';
 import FinalCta from '@/components/ap/FinalCta';
 
@@ -42,8 +43,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <CxHero />
+      <StackMarquee />
       <ProblemSection />
-      <ServicesOverview />
+      <BuildPicker />
       <GrowthSection />
       <IndustriesSection />
       <FeaturedSection />
