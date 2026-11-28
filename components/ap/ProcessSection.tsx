@@ -1,20 +1,17 @@
 import { processSteps } from '@/data/homepage';
+import CxSectionHead from '@/components/cx/CxSectionHead';
 import Reveal from './Reveal';
 
 export default function ProcessSection() {
   return (
     <section className="ap-sec border-y border-hairline bg-wash">
       <div className="ap-wrap">
-        <Reveal className="mb-11 max-w-[44ch] sm:mb-12">
-          <p className="ap-eyebrow mb-3.5">Our working process</p>
-          <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold">
-            You always know what is happening next.
-          </h2>
-          <p className="ap-lead mt-5">
-            Six steps, the same every time — no surprise invoices, no silent weeks, and nothing
-            built before you have approved it.
-          </p>
-        </Reveal>
+        <CxSectionHead
+          eyebrow="Our working process"
+          title="You always know what is happening next."
+          lead="Six steps, the same every time — no surprise invoices, no silent weeks, and nothing built before you have approved it."
+          className="mb-12 sm:mb-14"
+        />
 
         <Reveal
           stagger={0.06}

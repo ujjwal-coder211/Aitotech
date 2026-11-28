@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { featured } from '@/data/homepage';
+import CxSectionHead from '@/components/cx/CxSectionHead';
 import Reveal from './Reveal';
 
 /**
@@ -58,22 +59,18 @@ export default function FeaturedSection() {
   return (
     <section className="ap-sec border-y border-hairline bg-wash">
       <div className="ap-wrap">
-        <Reveal className="mb-11 max-w-[42ch]">
-          <p className="ap-eyebrow mb-3.5">See it working</p>
-          <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold">
-            Things you can open right now.
-          </h2>
-          <p className="ap-lead mt-5">
-            Rather than a portfolio of screenshots, here is working software you can click
-            through — our own product, and the industry templates we build demos from.
-          </p>
-        </Reveal>
+        <CxSectionHead
+          eyebrow="See it working"
+          title="Things you can open right now."
+          lead="Rather than a portfolio of screenshots, here is working software you can click through — our own product, and the industry templates we build demos from."
+          className="mb-12 sm:mb-14"
+        />
 
         <Reveal stagger={0.1} y={20} className="grid gap-5 lg:grid-cols-2">
           {featured.map((item) => (
             <article
               key={item.title}
-              className="ap-card flex flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_54px_-32px_rgba(13,33,84,0.4)]"
+              className="cx-card flex flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_54px_-32px_rgba(13,33,84,0.4)]"
             >
               <div className="relative h-[152px] border-b border-hairline bg-gradient-to-br from-[#eef6fd] via-white to-[#f3f7fc]">
                 {item.visual === 'chat' ? <ChatVisual /> : <TemplatesVisual />}

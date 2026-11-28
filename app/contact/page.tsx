@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 
 const details = [
   { label: 'Email', value: 'info@aitotech.in', href: 'mailto:info@aitotech.in' },
-  { label: 'Phone', value: '+91 76783 22020', href: 'tel:+917678322020' },
+  // Not the digits: a scraped number becomes spam calls. Same destination.
+  { label: 'WhatsApp', value: 'Message us on WhatsApp', href: 'https://wa.me/917678322020' },
   { label: 'Registered office', value: site.legal.registeredAddress },
   { label: 'Response', value: 'Within 24 hours on business days' },
 ];

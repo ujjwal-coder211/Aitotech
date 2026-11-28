@@ -100,9 +100,21 @@ export default function SiteFooter() {
             <p className="font-semibold text-[#8fa3c0]">{site.legal.legalName}</p>
             <p className="mt-1">{site.legal.registeredAddress}</p>
             <p className="mt-1">Udyam Registration No. {site.legal.udyamNumber}</p>
+            {/*
+              The number is deliberately not printed here. A phone number sitting
+              in the footer of every page is the easiest thing on a site for a
+              scraper to lift, and it arrives back as spam calls. People who want
+              to reach us get a WhatsApp link and an email address, which go to
+              the same place without publishing the digits.
+            */}
             <p className="mt-2">
-              <a href={`tel:${site.legal.phone.replace(/\s/g, '')}`} className="hover:text-azure">
-                {site.legal.phone}
+              <a
+                href="https://wa.me/917678322020"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-azure"
+              >
+                WhatsApp us
               </a>
               {' · '}
               <a href={`mailto:${site.email}`} className="hover:text-azure">

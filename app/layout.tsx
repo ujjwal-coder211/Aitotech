@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, Manrope } from 'next/font/google';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import JsonLdScript from '@/components/seo/JsonLdScript';
 import Analytics from '@/components/analytics/Analytics';
+import VisitorTracker from '@/components/cx/VisitorTracker';
 import { site } from '@/data/siteContent';
 import './globals.css';
 
@@ -23,7 +24,10 @@ const orgJsonLd = [
     email: site.email,
     foundingDate: '2026',
     legalName: site.legal.legalName,
-    telephone: site.legal.phone,
+    // No `telephone` here on purpose. Structured data is not visible to a
+    // reader, but it is plain text in the page source and harvesters read it
+    // as readily as a footer. Email and the WhatsApp link reach the same
+    // business without publishing the line that gets the spam calls.
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'B-39, UGF, Gali No 1, Subhash Park Ext., Bindapur Matiyala Road, Uttam Nagar',
@@ -32,7 +36,12 @@ const orgJsonLd = [
       postalCode: '110059',
       addressCountry: 'IN',
     },
-    sameAs: [site.social.github, site.social.linkedin, site.social.instagram].filter(Boolean),
+    sameAs: [
+      site.social.linkedin,
+      site.social.instagram,
+      site.social.youtube,
+      site.social.facebook,
+    ].filter(Boolean),
   },
   {
     '@context': 'https://schema.org',
@@ -122,6 +131,9 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <FloatingWhatsApp />
         <Analytics />
+        {/* Site-wide on purpose: a visitor who only ever reads the demos and
+            the industry pages is exactly the one worth noticing. */}
+        <VisitorTracker />
       </body>
     </html>
   );

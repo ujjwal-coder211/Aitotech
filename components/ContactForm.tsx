@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, FormEvent } from 'react';
 import { readAttribution } from '@/lib/attribution';
+import { trackVisit } from '@/lib/visitor';
 import { track } from '@/lib/analytics';
 import { motion } from 'framer-motion';
 import { contactPage } from '@/data/siteContent';
@@ -34,6 +35,17 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [fieldStatus, setFieldStatus] = useState<FieldStatus>({});
   const [message, setMessage] = useState('');
+  /**
+   * Someone who starts typing and then leaves is a stronger signal than
+   * someone who only read the page, so it is worth scoring — but only once
+   * per visit, not on every keystroke.
+   */
+  const startedForm = useRef(false);
+  const noteFormStart = () => {
+    if (startedForm.current) return;
+    startedForm.current = true;
+    trackVisit('form_start');
+  };
 
   const validate = (data: FormData): FieldErrors => {
     const e: FieldErrors = {};
@@ -92,6 +104,7 @@ export default function ContactForm() {
       if (res.ok && json.success) {
         track('lead_submit');
         setStatus('success');
+        trackVisit('form_submit');
         setMessage(json.message ?? form.success);
         formEl.reset();
         setFieldStatus({});
@@ -120,6 +133,7 @@ export default function ContactForm() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
       onSubmit={handleSubmit}
+      onFocusCapture={noteFormStart}
       className="ap-card space-y-5 p-6 sm:p-8"
       noValidate
     >
