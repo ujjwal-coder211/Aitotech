@@ -5,6 +5,7 @@ import JsonLdScript from '@/components/seo/JsonLdScript';
 import Analytics from '@/components/analytics/Analytics';
 import VisitorTracker from '@/components/cx/VisitorTracker';
 import { site } from '@/data/siteContent';
+import { catalogue, serviceGroups } from '@/data/services';
 import './globals.css';
 
 /**
@@ -15,7 +16,13 @@ import './globals.css';
 const orgJsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    // ProfessionalService, not plain Organization. It is a LocalBusiness
+    // subtype, so it inherits everything Organization had while also telling
+    // a search engine -- or an assistant answering "who builds websites in
+    // Delhi" -- that this is a real business, in a real place, serving a
+    // defined area. The @id is unchanged, so anything referencing it still
+    // resolves.
+    '@type': 'ProfessionalService',
     '@id': `${site.website}/#organization`,
     name: site.name,
     alternateName: ['Aito Tech', 'Aitotech', 'AITOTECH', 'AitoTech India'],
@@ -35,6 +42,25 @@ const orgJsonLd = [
       addressRegion: 'Delhi',
       postalCode: '110059',
       addressCountry: 'IN',
+    },
+    areaServed: { '@type': 'Country', name: 'India' },
+    // What an assistant needs to answer "what do they actually do", generated
+    // from the catalogue so it cannot drift from the services the site sells.
+    knowsAbout: serviceGroups.map((g) => g.label),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: [...catalogue]
+        .sort((a, b) => a.order - b.order)
+        .map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.title,
+            description: s.short,
+            url: `${site.website}/services/${s.slug}`,
+          },
+        })),
     },
     sameAs: [
       site.social.linkedin,
