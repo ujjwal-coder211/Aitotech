@@ -1,22 +1,6 @@
-import type { ReactNode } from 'react';
-import AnnounceBar from './AnnounceBar';
-import FloatingNav from './FloatingNav';
-import SiteFooter from '@/components/ap/SiteFooter';
-
 /**
- * Chrome for pages that have moved to the Califyai-style layer.
- *
- * Same footer as the rest of the site — only the header differs, because the
- * floating pill has to sit over the hero's gradient rather than on a white bar
- * above it. Pages still on PageShell are unaffected.
+ * Kept as an alias. The Califyai-style chrome now lives in PageShell, which
+ * every page already used, so there is nothing left for this to do beyond
+ * not breaking the imports that point at it.
  */
-export default function CxShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="ap-root">
-      <AnnounceBar />
-      <FloatingNav />
-      <main className="-mt-[74px] pt-[74px]">{children}</main>
-      <SiteFooter />
-    </div>
-  );
-}
+export { default } from '@/components/ap/PageShell';

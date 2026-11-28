@@ -49,6 +49,15 @@ export interface IngestPayload {
   landing_path?: string;
   /** A signal that is not an enquiry — a WhatsApp click, for instance. */
   type?: string;
+  /**
+   * An explicit dedupe key, for signals where the derived one is wrong.
+   * A returning-visitor flag has no email and a message that changes with
+   * every page they open, so left to itself it would fire on each one. The
+   * caller knows what makes two of these the same; this lets it say so.
+   */
+  dedupeKey?: string;
+  /** One line describing an anonymous signal, since `message` is dropped. */
+  summary?: string;
   /** No person attached: nothing to resolve to a contact, only a moment. */
   anonymous?: boolean;
   label?: string;
@@ -76,9 +85,9 @@ export async function sendToIngest(payload: IngestPayload): Promise<boolean> {
         source: 'website',
         // An anonymous signal has no email or message to key on, and two
         // clicks a second apart are two clicks — not a duplicate to collapse.
-        dedupe_key: payload.anonymous
-          ? undefined
-          : await dedupeKey(payload.email, payload.message),
+        dedupe_key:
+          payload.dedupeKey ??
+          (payload.anonymous ? undefined : await dedupeKey(payload.email, payload.message)),
         email: payload.anonymous ? undefined : payload.email,
         full_name: payload.anonymous ? undefined : payload.name,
         company: payload.anonymous ? undefined : (payload.company || undefined),
@@ -97,6 +106,9 @@ export async function sendToIngest(payload: IngestPayload): Promise<boolean> {
           message: payload.anonymous ? undefined : payload.message,
           form: payload.anonymous ? undefined : 'contact',
           label: payload.label,
+          // An anonymous signal has no thread, so this is the only place its
+          // description survives into the business OS.
+          summary: payload.summary,
           // Kept beside the contact's first_source so the raw evidence
           // survives even if the guess about the source is wrong.
           referrer: payload.referrer,

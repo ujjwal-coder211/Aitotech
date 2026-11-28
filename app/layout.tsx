@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, Manrope } from 'next/font/google';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import JsonLdScript from '@/components/seo/JsonLdScript';
 import Analytics from '@/components/analytics/Analytics';
+import VisitorTracker from '@/components/cx/VisitorTracker';
 import { site } from '@/data/siteContent';
 import './globals.css';
 
@@ -130,6 +131,9 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <FloatingWhatsApp />
         <Analytics />
+        {/* Site-wide on purpose: a visitor who only ever reads the demos and
+            the industry pages is exactly the one worth noticing. */}
+        <VisitorTracker />
       </body>
     </html>
   );
