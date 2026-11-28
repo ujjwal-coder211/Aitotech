@@ -4,9 +4,12 @@ import CxSectionHead from '@/components/cx/CxSectionHead';
 import Reveal from './Reveal';
 
 /**
- * Section 6 — what we can honestly show today: our own product and the
- * browsable industry demos. No client logos or outcome numbers until real,
- * approved ones exist.
+ * Section 6 — what we can honestly show today: real client work, our own
+ * product, and the browsable industry demos.
+ *
+ * Fifdred Infotech is here with the client's permission. No outcome numbers
+ * are claimed for it: the site is live and anyone can open it, which is a
+ * stronger thing to show than a figure nobody can check.
  *
  * Each card carries its own visual rather than a shared abstract graphic,
  * because a chat assistant and a set of site templates do not look alike.
@@ -26,6 +29,40 @@ function ChatVisual() {
         <span className="h-1.5 w-1.5 rounded-full bg-ok" />
         Approved by you, then sent
       </span>
+    </div>
+  );
+}
+
+/**
+ * Client work: the site itself, as a browser window. Deliberately an abstract
+ * rendering rather than a screenshot — a screenshot goes stale the moment the
+ * client changes anything, and the link below the card is the real proof.
+ */
+function ClientVisual() {
+  return (
+    <div className="flex h-full items-center px-7" aria-hidden>
+      <div className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_12px_30px_-16px_rgba(13,33,84,0.5)]">
+        <div className="flex items-center gap-1.5 border-b border-hairline bg-wash px-3 py-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#cfdcec]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#cfdcec]" />
+          <span className="ml-2 flex h-4 flex-1 items-center rounded-full bg-white px-2 text-[9px] font-medium text-quiet-soft">
+            fifdredinfotech.com
+          </span>
+        </div>
+        <div className="flex gap-3 p-3.5">
+          <div className="flex-1 space-y-1.5">
+            <span className="block h-2 w-5/6 rounded-full bg-navy" />
+            <span className="block h-1 w-full rounded-full bg-[#e8eef6]" />
+            <span className="block h-1 w-2/3 rounded-full bg-[#eef3f9]" />
+            <span className="mt-2 block h-4 w-20 rounded-md bg-azure-deep" />
+          </div>
+          <div className="grid w-[46%] grid-cols-2 gap-1.5">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="block h-7 rounded-md border border-hairline bg-wash" />
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -62,18 +99,24 @@ export default function FeaturedSection() {
         <CxSectionHead
           eyebrow="See it working"
           title="Things you can open right now."
-          lead="Rather than a portfolio of screenshots, here is working software you can click through — our own product, and the industry templates we build demos from."
+          lead="Rather than a portfolio of screenshots, here is work you can click through — a client site that is live today, our own product, and the industry templates we build demos from."
           className="mb-12 sm:mb-14"
         />
 
-        <Reveal stagger={0.1} y={20} className="grid gap-5 lg:grid-cols-2">
+        <Reveal stagger={0.1} y={20} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((item) => (
             <article
               key={item.title}
               className="cx-card flex flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_54px_-32px_rgba(13,33,84,0.4)]"
             >
               <div className="relative h-[152px] border-b border-hairline bg-gradient-to-br from-[#eef6fd] via-white to-[#f3f7fc]">
-                {item.visual === 'chat' ? <ChatVisual /> : <TemplatesVisual />}
+                {item.visual === 'chat' ? (
+                  <ChatVisual />
+                ) : item.visual === 'client' ? (
+                  <ClientVisual />
+                ) : (
+                  <TemplatesVisual />
+                )}
                 <span className="absolute left-7 top-4 inline-flex items-center rounded-full bg-navy px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
                   {item.kind}
                 </span>
@@ -92,9 +135,22 @@ export default function FeaturedSection() {
                   ))}
                 </ul>
 
-                <Link href={item.href} className="ap-btn ap-btn-sec mt-auto h-11 self-start text-sm">
-                  {item.linkLabel}
-                </Link>
+                {'external' in item && item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ap-btn ap-btn-sec mt-auto h-11 self-start text-sm"
+                  >
+                    {item.linkLabel}
+                    <span aria-hidden>↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link href={item.href} className="ap-btn ap-btn-sec mt-auto h-11 self-start text-sm">
+                    {item.linkLabel}
+                  </Link>
+                )}
               </div>
             </article>
           ))}

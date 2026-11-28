@@ -115,6 +115,16 @@ export const featured = [
     linkLabel: 'See SalesConnect',
   },
   {
+    visual: 'client',
+    kind: 'Client work',
+    title: 'Fifdred Infotech',
+    body: 'A website for a technology company that needed to read like a technology operation rather than a brochure — capability pillars, a delivery dashboard, and system-level structure instead of a flat services list. Hand-built as static HTML with a Python build step, so it loads fast and has no framework to maintain.',
+    points: ['Live and in production', 'Hand-built, no page builder', 'Shared with the client’s permission'],
+    href: 'https://fifdredinfotech.com',
+    linkLabel: 'Visit the live site',
+    external: true,
+  },
+  {
     visual: 'templates',
     kind: 'Live demos',
     title: 'Industry demo templates',
