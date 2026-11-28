@@ -1,4 +1,5 @@
 import { whyAitotech, dataPrinciples, stack } from '@/data/homepage';
+import CxSectionHead from '@/components/cx/CxSectionHead';
 import Reveal from './Reveal';
 
 /**
@@ -9,18 +10,17 @@ export default function WhySection() {
   return (
     <section className="ap-sec">
       <div className="ap-wrap">
-        <Reveal className="mb-11 max-w-[44ch]">
-          <p className="ap-eyebrow mb-3.5">Why AitoTech</p>
-          <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold">
-            A studio small enough to care, built to work like an enterprise team.
-          </h2>
-        </Reveal>
+        <CxSectionHead
+          eyebrow="Why AitoTech"
+          title="A studio small enough to care, built to work like an enterprise team."
+          className="mb-12 sm:mb-14"
+        />
 
         <Reveal stagger={0.05} y={16} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {whyAitotech.map((item) => (
             <div
               key={item.title}
-              className="ap-card p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#cfdcec] hover:shadow-[0_18px_40px_-28px_rgba(13,33,84,0.35)]"
+              className="cx-card p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#cfdcec] hover:shadow-[0_18px_40px_-28px_rgba(13,33,84,0.35)]"
             >
               <h3 className="mb-2.5 text-[17px] font-bold">{item.title}</h3>
               <p className="text-sm leading-relaxed text-quiet">{item.body}</p>

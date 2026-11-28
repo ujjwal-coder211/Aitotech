@@ -110,17 +110,22 @@ export default function FloatingNav() {
       </div>
 
       {open && (
-        <div className="mx-auto mt-2 w-full max-w-[1120px] rounded-[26px] border border-hairline bg-white p-2 shadow-[0_18px_50px_-20px_rgba(13,33,84,0.35)] lg:hidden">
+        /*
+          The reference site opens its menu as a dark rounded card dropping
+          out of the button rather than a full-screen white sheet, and that
+          is most of its character on a phone. Same four destinations.
+        */
+        <div className="mx-auto mt-2 w-full max-w-[1120px] overflow-hidden rounded-[26px] bg-ink p-2.5 shadow-[0_26px_60px_-18px_rgba(7,18,48,0.55)] lg:hidden">
           <nav aria-label="Main" className="flex flex-col">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`rounded-2xl px-4 py-3.5 text-[16px] ${
+                className={`rounded-2xl px-4 py-3.5 text-[17px] font-semibold transition-colors ${
                   isActive(item.href)
-                    ? 'bg-azure-wash font-semibold text-azure-deep'
-                    : 'font-medium text-ink'
+                    ? 'bg-white/10 text-white'
+                    : 'text-white/70 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -136,6 +141,7 @@ export default function FloatingNav() {
           </nav>
         </div>
       )}
+
     </header>
   );
 }

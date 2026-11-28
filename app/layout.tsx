@@ -23,7 +23,10 @@ const orgJsonLd = [
     email: site.email,
     foundingDate: '2026',
     legalName: site.legal.legalName,
-    telephone: site.legal.phone,
+    // No `telephone` here on purpose. Structured data is not visible to a
+    // reader, but it is plain text in the page source and harvesters read it
+    // as readily as a footer. Email and the WhatsApp link reach the same
+    // business without publishing the line that gets the spam calls.
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'B-39, UGF, Gali No 1, Subhash Park Ext., Bindapur Matiyala Road, Uttam Nagar',

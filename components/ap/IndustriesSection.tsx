@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { industryDetails, industryImage } from '@/data/industries';
+import CxSectionHead from '@/components/cx/CxSectionHead';
 import Reveal from './Reveal';
 
 /**
@@ -12,17 +13,14 @@ export default function IndustriesSection() {
   return (
     <section className="ap-sec">
       <div className="ap-wrap">
-        <Reveal className="mb-11 flex flex-wrap items-end justify-between gap-5">
-          <div className="max-w-[42ch]">
-            <p className="ap-eyebrow mb-3.5">Industries we serve</p>
-            <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold">
-              Built around how your industry actually works.
-            </h2>
-            <p className="ap-lead mt-5">
-              A clinic, a dealership and a wholesaler do not need the same website or the same
-              automation. We start from your trade, not from a template.
-            </p>
-          </div>
+        <CxSectionHead
+          eyebrow="Industries we serve"
+          title="Built around how your industry actually works."
+          lead="A clinic, a dealership and a wholesaler do not need the same website or the same automation. We start from your trade, not from a template."
+          className="mb-11"
+        />
+
+        <Reveal className="mb-9 flex justify-center">
           <Link
             href="/industries"
             className="text-[14.5px] font-semibold text-azure-deep transition-colors hover:text-azure"
@@ -36,7 +34,7 @@ export default function IndustriesSection() {
             <Link
               key={industry.slug}
               href={`/industries/${industry.slug}`}
-              className="ap-card group flex flex-col overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#cfdcec] hover:shadow-[0_18px_40px_-28px_rgba(13,33,84,0.35)]"
+              className="cx-card group flex flex-col overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#cfdcec] hover:shadow-[0_18px_40px_-28px_rgba(13,33,84,0.35)]"
             >
               <div className="relative aspect-[16/9] overflow-hidden border-b border-hairline bg-wash">
                 <Image

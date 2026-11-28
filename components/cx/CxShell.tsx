@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import AnnounceBar from './AnnounceBar';
 import FloatingNav from './FloatingNav';
 import SiteFooter from '@/components/ap/SiteFooter';
 
@@ -12,6 +13,7 @@ import SiteFooter from '@/components/ap/SiteFooter';
 export default function CxShell({ children }: { children: ReactNode }) {
   return (
     <div className="ap-root">
+      <AnnounceBar />
       <FloatingNav />
       <main className="-mt-[74px] pt-[74px]">{children}</main>
       <SiteFooter />
