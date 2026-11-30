@@ -134,9 +134,17 @@ export const metadata: Metadata = {
       'Websites, apps, AI tools, and workflow automation — engineered end to end for businesses of every size.',
     images: ['/images/og.png'],
   },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  // Search Console (Google) and Bing Webmaster Tools both verify by meta tag.
+  // Bing's is `msvalidate.01`, and it also covers Copilot and DuckDuckGo,
+  // which both take their index from Bing -- so one code buys three.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }
+      : {}),
+  },
   // Meta Business Settings → Brand safety → Domains → "Meta-tag verification"
   // gives a code; set it as FACEBOOK_DOMAIN_VERIFICATION on Vercel and redeploy.
   ...(process.env.FACEBOOK_DOMAIN_VERIFICATION
