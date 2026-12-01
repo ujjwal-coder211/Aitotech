@@ -9,6 +9,7 @@ export default function ProblemSection() {
         <CxSectionHead
           eyebrow="The problem"
           title="Growth rarely stops for lack of effort. It stops here."
+          wordReveal
           lead="If two or three of these sound like your week, the fix is not working harder — it is putting the right system behind the work."
           className="mb-12 sm:mb-14"
         />

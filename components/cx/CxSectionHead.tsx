@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Reveal from '@/components/ap/Reveal';
+import WordReveal from './WordReveal';
 
 /**
  * The section header of the Califyai-style layer.
@@ -16,9 +17,16 @@ export default function CxSectionHead({
   align = 'center',
   tone = 'light',
   className = '',
+  wordReveal = false,
 }: {
   eyebrow: string;
   title: ReactNode;
+  /**
+   * Darken the heading word by word as the reader scrolls through it. Only
+   * for a string title, and worth using once on a page at most — the effect
+   * works by slowing a reader down, which stops being a gift the second time.
+   */
+  wordReveal?: boolean;
   lead?: ReactNode;
   align?: 'center' | 'left';
   tone?: 'light' | 'dark';
@@ -42,7 +50,11 @@ export default function CxSectionHead({
         {eyebrow}
       </span>
 
-      <h2 className={`cx-h2 mt-5 ${dark ? '!text-white' : ''}`}>{title}</h2>
+      {wordReveal && typeof title === 'string' ? (
+        <WordReveal text={title} className={`cx-h2 mt-5 ${dark ? '!text-white' : ''}`} />
+      ) : (
+        <h2 className={`cx-h2 mt-5 ${dark ? '!text-white' : ''}`}>{title}</h2>
+      )}
 
       {lead && (
         <p

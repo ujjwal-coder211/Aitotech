@@ -169,14 +169,30 @@ export const processSteps = [
 ] as const;
 
 /** The tools we actually build on — named, so the claim is checkable. */
+/**
+ * The tools the work actually runs on. Every one of these is in something
+ * shipped — this site, SalesConnect, or a client build — not a list of
+ * things we would like to be good at.
+ *
+ * Length matters as well as truth: the marquee repeats this list, and with
+ * only seven entries the loop joined inside a single 1440px screen, so you
+ * could read the same chip twice at once and it looked like a bug.
+ */
 export const stack = [
   'Next.js',
+  'React',
+  'TypeScript',
   'React Native',
+  'Tailwind CSS',
   'Supabase',
+  'PostgreSQL',
+  'Python',
   'WhatsApp Business API',
   'OpenAI',
   'n8n',
+  'GSAP',
   'Vercel',
+  'Cloudflare Pages',
 ] as const;
 
 export const dataPrinciples = [
