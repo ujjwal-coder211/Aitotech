@@ -29,6 +29,11 @@ const orgJsonLd = [
     url: site.website,
     logo: `${site.website}/images/logo-mark-v2.png`,
     email: site.email,
+    // Plain prose, because this is the sentence an assistant repeats when
+    // somebody asks what this company is. Hero copy does not survive being
+    // quoted out of context; this does.
+    description:
+      'AitoTech builds websites, web and mobile applications, custom software and AI automation for businesses in India. Based in Delhi, serving clients nationwide. Registered as AITOTECH, Udyam UDYAM-DL-11-0172534.',
     foundingDate: '2026',
     legalName: site.legal.legalName,
     // No `telephone` here on purpose. Structured data is not visible to a
@@ -62,11 +67,15 @@ const orgJsonLd = [
           },
         })),
     },
+    hasMap: site.googleMapsUrl,
+    // Every official profile, so the separate accounts resolve to one entity
+    // rather than looking like several businesses with a similar name.
     sameAs: [
       site.social.linkedin,
       site.social.instagram,
       site.social.youtube,
       site.social.facebook,
+      site.social.x,
     ].filter(Boolean),
   },
   {
