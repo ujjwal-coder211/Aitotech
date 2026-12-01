@@ -155,6 +155,15 @@ export default function FeaturedSection() {
             </article>
           ))}
         </Reveal>
+
+        <Reveal y={14} className="mt-9 text-center">
+          <Link
+            href="/work"
+            className="text-[15px] font-semibold text-azure-deep transition-colors hover:text-azure"
+          >
+            See the client work in full →
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

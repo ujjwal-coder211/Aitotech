@@ -9,11 +9,12 @@ import { catalogue, serviceGroups } from '@/data/services';
  * the registered details Meta checks against the Udyam certificate, and the
  * SalesConnect policies are served by the app itself.
  */
-/** The pages that are not in the four-item nav but still deserve a way in. */
+/** The pages that are not in the main nav but still deserve a way in. */
 const COMPANY_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
+  { label: 'Our work', href: '/work' },
   { label: 'Live demos', href: '/demos' },
   { label: 'SalesConnect', href: '/products/outreach' },
   { label: 'About', href: '/about' },
