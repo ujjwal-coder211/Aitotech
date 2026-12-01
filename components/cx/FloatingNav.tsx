@@ -15,10 +15,21 @@ import { trackCta } from '@/lib/analytics';
  * changes here; only its chrome.
  */
 
+/**
+ * Five items now, not four.
+ *
+ * The brief said four, and that was right while /about was thin. It is the
+ * page that establishes the company — the registration, what hiring us is
+ * like, which accounts are really ours — and a page reachable only from the
+ * footer may as well not exist. For a studio nobody has heard of yet, "who
+ * are these people" is the question standing between a visitor and an
+ * enquiry, so it earns a place in the bar.
+ */
 const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
 

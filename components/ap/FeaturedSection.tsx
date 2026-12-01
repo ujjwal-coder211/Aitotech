@@ -7,9 +7,9 @@ import Reveal from './Reveal';
  * Section 6 — what we can honestly show today: real client work, our own
  * product, and the browsable industry demos.
  *
- * Fifdred Infotech is here with the client's permission. No outcome numbers
- * are claimed for it: the site is live and anyone can open it, which is a
- * stronger thing to show than a figure nobody can check.
+ * Both client sites are here with the clients' permission. No outcome
+ * numbers are claimed for either: the sites are live and anyone can open
+ * them, which is a stronger thing to show than a figure nobody can check.
  *
  * Each card carries its own visual rather than a shared abstract graphic,
  * because a chat assistant and a set of site templates do not look alike.
@@ -38,7 +38,7 @@ function ChatVisual() {
  * rendering rather than a screenshot — a screenshot goes stale the moment the
  * client changes anything, and the link below the card is the real proof.
  */
-function ClientVisual() {
+function ClientVisual({ domain }: { domain: string }) {
   return (
     <div className="flex h-full items-center px-7" aria-hidden>
       <div className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_12px_30px_-16px_rgba(13,33,84,0.5)]">
@@ -46,7 +46,7 @@ function ClientVisual() {
           <span className="h-1.5 w-1.5 rounded-full bg-[#cfdcec]" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#cfdcec]" />
           <span className="ml-2 flex h-4 flex-1 items-center rounded-full bg-white px-2 text-[9px] font-medium text-quiet-soft">
-            fifdredinfotech.com
+            {domain}
           </span>
         </div>
         <div className="flex gap-3 p-3.5">
@@ -99,11 +99,11 @@ export default function FeaturedSection() {
         <CxSectionHead
           eyebrow="See it working"
           title="Things you can open right now."
-          lead="Rather than a portfolio of screenshots, here is work you can click through — a client site that is live today, our own product, and the industry templates we build demos from."
+          lead="Rather than a portfolio of screenshots, here is work you can click through — two client sites that are live today, our own product, and the industry templates we build demos from."
           className="mb-12 sm:mb-14"
         />
 
-        <Reveal stagger={0.1} y={20} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <Reveal stagger={0.1} y={20} className="grid gap-5 md:grid-cols-2">
           {featured.map((item) => (
             <article
               key={item.title}
@@ -113,7 +113,7 @@ export default function FeaturedSection() {
                 {item.visual === 'chat' ? (
                   <ChatVisual />
                 ) : item.visual === 'client' ? (
-                  <ClientVisual />
+                  <ClientVisual domain={'domain' in item ? item.domain : ''} />
                 ) : (
                   <TemplatesVisual />
                 )}

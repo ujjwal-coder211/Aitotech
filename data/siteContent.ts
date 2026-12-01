@@ -32,15 +32,28 @@ export const site = {
     initials: 'UC',
   },
   social: {
-    // Handles confirmed by founder (2026-08, YouTube + Facebook added 2026-11)
+    // Handles confirmed by the founder. All five verified reachable 2026-12-01.
     instagram: 'https://www.instagram.com/aitotech.in',
     facebook: 'https://www.facebook.com/profile.php?id=61597032807798',
-    x: '',
+    x: 'https://x.com/AitoTechin',
     linkedin: 'https://www.linkedin.com/company/aitotech',
     discord: '',
     youtube: 'https://www.youtube.com/@Aitotechsolutions',
     // No GitHub: it pointed at a personal account, not the business.
   },
+  /**
+   * The Google Business Profile listing.
+   *
+   * This goes in schema as `hasMap`, not `sameAs`. sameAs is for "the same
+   * entity, elsewhere on the web" -- a social profile. A map listing is a
+   * different kind of claim, and schema.org has a property that means
+   * exactly it.
+   *
+   * It matters more than a social link: it is the one place that ties the
+   * website to a physical business a search engine has independently
+   * verified, which is most of what "is this a real company" rests on.
+   */
+  googleMapsUrl: 'https://maps.app.goo.gl/aDifsyQM7M3xBZ8K8',
   map: {
     lat: 28.7041,
     lng: 77.1025,
