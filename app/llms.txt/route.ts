@@ -2,6 +2,7 @@ import { siteUrl } from '@/lib/seo/siteUrl';
 import { catalogue, serviceGroups } from '@/data/services';
 import { industryDetails } from '@/data/industries';
 import { faqs } from '@/data/faq';
+import { work } from '@/data/work';
 import { site } from '@/data/siteContent';
 
 /**
@@ -55,6 +56,13 @@ function lines(): string[] {
   out.push('');
   for (const i of industryDetails) {
     out.push(`- [${i.name}](${siteUrl}/industries/${i.slug}): ${i.headline}`);
+  }
+  out.push('');
+
+  out.push('## Client work (live, and open to anyone)');
+  out.push('');
+  for (const w of work) {
+    out.push(`- [${w.client}](${w.href}) — ${w.sector}. ${w.problem}`);
   }
   out.push('');
 

@@ -8,9 +8,14 @@ import { stack } from '@/data/homepage';
  * more about what a team can actually do than an adjective does, and unlike
  * a client-logo strip it needs nobody's permission to be true.
  *
- * The list is duplicated in the markup so translating the track by -50% lands
- * exactly on the copy and the loop is seamless. The duplicate is hidden from
- * screen readers, which would otherwise read every tool twice.
+ * The track is two identical halves and slides by -50%, so it lands exactly
+ * on the copy and the loop is seamless. Each half repeats the list twice
+ * rather than once: seven chips do not span a 1440px screen, so with a single
+ * repeat the join was visible and you could read "React Native" twice at the
+ * same moment, which looks like a bug rather than a loop.
+ *
+ * Only the first half is read aloud; the rest is hidden from screen readers,
+ * which would otherwise announce every tool four times.
  */
 export default function StackMarquee() {
   return (
@@ -21,11 +26,11 @@ export default function StackMarquee() {
 
       <div className="cx-marquee-mask">
         <div className="cx-marquee">
-          {[0, 1].map((copy) => (
+          {[0, 1, 2, 3].map((copy) => (
             <ul
               key={copy}
               className="flex shrink-0 gap-4 pr-4"
-              aria-hidden={copy === 1 || undefined}
+              aria-hidden={copy > 0 || undefined}
             >
               {stack.map((tool) => (
                 <li
