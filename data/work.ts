@@ -1,38 +1,71 @@
 /**
- * Client work, in full.
+ * Everything AitoTech has shipped that somebody can open.
  *
- * The homepage shows these as cards; this is the longer version. Every line
- * is either visible on the live site or true of the repository it was built
- * from — nothing here is inferred, and no outcome is claimed. We do not know
- * what these sites did for the clients' revenue, so we do not say.
+ * Two kinds, and they are not the same claim. A product is ours — we decided
+ * what it should be and we carry it. Client work was somebody else's problem
+ * and their money, which is the harder thing to do well.
  *
- * The rule for adding a project: it is live, the link works, and the client
- * has agreed to be named. A case study whose link is dead is worse than no
- * case study.
+ * Every line here is either visible on the live site or true of the
+ * repository it was built from. Nothing is inferred and no outcome is
+ * claimed: we do not know what these did for anyone's revenue, so we do not
+ * say. The screenshots are of the real sites, taken from the live versions.
+ *
+ * Rule for adding an entry: it is live, the link works, and — for client
+ * work — the client has agreed to be named.
  */
 
 export interface WorkItem {
   slug: string;
+  kind: 'product' | 'client';
   client: string;
+  /** Only on a product: the one line that says what it is. */
+  tagline?: string;
   domain: string;
   href: string;
+  image?: string;
   sector: string;
   year: string;
   /** One line: the actual problem, not the deliverable. */
   problem: string;
-  /** What was done about it. */
   approach: string[];
-  /** Verifiable build facts. */
   built: string[];
   stack: string[];
 }
 
 export const work: WorkItem[] = [
   {
+    slug: 'hukumkar',
+    kind: 'product',
+    client: 'Hukumkar',
+    tagline: 'स्कैन करो, हुकुम करो',
+    domain: 'hukumkar.com',
+    href: 'https://hukumkar.com',
+    image: '/images/work/hukumkar.webp',
+    sector: 'Our product · QR menu and table ordering',
+    year: '2026',
+    problem:
+      'A cafe owner pays a delivery platform a cut of every order, and the customer has to install an app to place one. Both are solvable with a QR code on the table — but only if the system is simple enough that a counter staffer learns it in an afternoon, and written in the language the staff actually speak.',
+    approach: [
+      'Hindi first, with English alongside — the staff using it all day are the ones who have to understand it',
+      'No app for the customer: a QR code, a phone camera and a menu that turns like a book',
+      'Four connected screens — customer, counter, kitchen and owner — so an order moves without anyone shouting',
+      'The first order from a table waits for counter approval, which stops fake orders without OTPs or codes',
+    ],
+    built: [
+      'Payments go straight to the owner’s UPI — no commission taken',
+      'GST-ready bills with 80mm KOT and bill printing',
+      'WhatsApp billing, stamp cards and an offer engine the owner edits',
+      'Alerts when the internet drops, and automatic reconnection',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'WhatsApp Business API', 'UPI', 'Vercel'],
+  },
+  {
     slug: 'safe-ace-solutions',
+    kind: 'client',
     client: 'Safe Ace Solutions',
     domain: 'safeacesolutions.com',
     href: 'https://safeacesolutions.com',
+    image: '/images/work/safe-ace-solutions.webp',
     sector: 'IT services · Rohini, Delhi',
     year: '2026',
     problem:
@@ -53,9 +86,11 @@ export const work: WorkItem[] = [
   },
   {
     slug: 'fifdred-infotech',
+    kind: 'client',
     client: 'Fifdred Infotech',
     domain: 'fifdredinfotech.com',
     href: 'https://fifdredinfotech.com',
+    image: '/images/work/fifdred-infotech.webp',
     sector: 'Technology company · New Delhi',
     year: '2026',
     problem:
@@ -75,3 +110,6 @@ export const work: WorkItem[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Python', 'Vercel'],
   },
 ];
+
+export const products = work.filter((w) => w.kind === 'product');
+export const clientWork = work.filter((w) => w.kind === 'client');
