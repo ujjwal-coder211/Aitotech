@@ -10,6 +10,11 @@
  * claimed: we do not know what these did for anyone's revenue, so we do not
  * say. The screenshots are of the real sites, taken from the live versions.
  *
+ * Screenshot filenames carry a suffix (hukumkar-en, not hukumkar). Replacing
+ * an image at the same path does not work: the Next image optimizer and the
+ * browser both keep serving the old bytes. The logo hit this once already.
+ * Rename on every screenshot change.
+ *
  * Rule for adding an entry: it is live, the link works, and — for client
  * work — the client has agreed to be named.
  */
@@ -40,7 +45,7 @@ export const work: WorkItem[] = [
     tagline: 'स्कैन करो, हुकुम करो',
     domain: 'hukumkar.com',
     href: 'https://hukumkar.com',
-    image: '/images/work/hukumkar.webp',
+    image: '/images/work/hukumkar-en.webp',
     sector: 'Our product · QR menu and table ordering',
     year: '2026',
     problem:
