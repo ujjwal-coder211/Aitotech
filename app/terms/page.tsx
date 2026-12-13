@@ -77,8 +77,23 @@ const sections: LegalSection[] = [
   {
     heading: 'Working on your behalf',
     paragraphs: [
-      'For most client work we act on your instructions rather than our own. Under India’s Digital Personal Data Protection Act, 2023, that makes you the Data Fiduciary for your customers’ personal data and us a Data Processor acting for you. You decide what is collected, why, and how long it is kept; we do what your agreement says and nothing beyond it.',
-      'Where that changes — for example if we ever offer something directly to your customers under our own name — we will say so plainly at the time and ask them ourselves. We will not quietly convert data you trusted us with into data we treat as ours.',
+      'For most client work we act on your instructions rather than our own. Under the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025 (notified 13 November 2025), that makes you the Data Fiduciary for your customers’ personal data and us a Data Processor acting for you. You decide what is collected, why, and how long it is kept; we do what your agreement says and nothing beyond it.',
+      'Most Data Fiduciary obligations under those Rules — notice, consent, security safeguards, breach reporting, retention and erasure, children’s data and data principal rights — commence on 13 May 2027. Until then section 43A of the Information Technology Act, 2000 and the SPDI Rules, 2011 continue to apply. We build to the 2027 standard now rather than the one that expires, because a system built to the older rule has to be rebuilt.',
+      'Where the arrangement changes — for example if we ever offer something directly to your customers under our own name — we will say so plainly at the time and ask them ourselves. We will not quietly convert data you trusted us with into data we treat as ours.',
+    ],
+  },
+  {
+    heading: 'If something goes wrong with data we hold for you',
+    paragraphs: [
+      'A breach in a system we built or run is reportable by you, not by us, because you are the Data Fiduciary. That only works if you hear about it in time, so we commit to telling you as soon as we become aware and in any case within 24 hours, with what we know and what we are doing about it.',
+      'Rule 7 of the 2025 Rules requires a Data Fiduciary to inform the Data Protection Board and then the affected people, with the detailed report due within 72 hours. Our 24-hour window exists so that clock is yours to use rather than already half spent. We will help you prepare what you have to file.',
+    ],
+  },
+  {
+    heading: 'Children’s data',
+    paragraphs: [
+      'The Act treats anyone under 18 as a child and requires verifiable parental consent before their personal data is processed, with tracking, behavioural monitoring and targeted advertising directed at children prohibited outright. There is no small-business exemption.',
+      'If what you have asked us to build will reach people under 18 — a coaching centre, a school, a paediatric clinic, anything with a youth audience — tell us before we start. It changes the design, not just the paperwork, and the penalties are the heaviest in the Act. If we spot it and you have not raised it, we will.',
     ],
   },
   {
