@@ -57,6 +57,21 @@ const sections: LegalSection[] = [
     ],
   },
   {
+    heading: 'Data we handle for our clients',
+    paragraphs: [
+      'Most of what we build runs on our clients’ own accounts, and the people using it are their customers, not ours. In that arrangement the client decides what is collected and why; we act on their instructions. Under India’s Digital Personal Data Protection Act, 2023 they are the Data Fiduciary and we are a Data Processor working for them.',
+      'So if you reached this page after using a website, chatbot or ordering system we built for a business, your relationship is with that business. Their privacy policy governs your data, and a request to see or delete it should go to them — they can reach us if they need help acting on it.',
+      'We do not take client data and reuse it as our own. We do not move one client’s customers to another client, and we do not use anyone’s contact details for our own marketing.',
+    ],
+  },
+  {
+    heading: 'Statistics we keep from our own work',
+    paragraphs: [
+      'Doing this work teaches us things: how long a build step takes, which wording gets more replies, where people give up on a form. We keep that, aggregated across all our projects and stripped of anything identifying a client, their staff or their customers.',
+      'It is not personal data and it is not any client’s business data — it is a record of what we have learned. We use it to make the next build better, we do not sell it, and we do not attempt to work backwards from it to a person. The same commitment is written into our terms, where it is binding rather than merely stated.',
+    ],
+  },
+  {
     heading: 'How long we keep it',
     paragraphs: [
       'We keep enquiries for as long as they are useful for the conversation or the working relationship they belong to, and delete them when they are not. You can ask us to delete yours sooner.',
@@ -90,7 +105,7 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         description="What we collect, why we collect it, and what you can ask us to do about it."
       />
-      <LegalBody updated="28 November 2026" sections={sections} />
+      <LegalBody updated="13 December 2026" sections={sections} />
     </PageShell>
   );
 }

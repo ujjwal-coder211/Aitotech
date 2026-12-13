@@ -60,6 +60,28 @@ const sections: LegalSection[] = [
     ],
   },
   {
+    heading: 'Your data, and what we keep',
+    paragraphs: [
+      'When we build or run something for you, the data inside it is yours. We claim no ownership of it, we do not sell it, and we do not keep a copy after the engagement ends. Every account it lives in is in your name and is handed over in full — the same promise we make on the rest of this site, and this clause does not quietly take it back.',
+      'Running that work also produces statistics about the work itself rather than about you: how long a build step took, which of several message templates got more replies, at which point in a flow people tend to stop. We keep those, aggregated across all of our clients and stripped of anything that identifies you, your business, your staff or your customers. They are not personal data and they are not your business data; they are a record of what we have learned doing this job.',
+      'We use them for one purpose: so the next thing we build starts from what the last one taught us. You benefit from every engagement that came before yours.',
+    ],
+    list: [
+      'We will not attempt to re-identify anyone from aggregated data, or ask anyone else to.',
+      'We will not sell it, and we will not share it with anyone in a form that identifies you or your customers.',
+      'We will never use your customers’ contact details for anything other than the work you engaged us for.',
+      'We will not show one client anything about another client that could be traced back to them.',
+      'If you would rather we kept nothing at all, say so and we will write that into your agreement.',
+    ],
+  },
+  {
+    heading: 'Working on your behalf',
+    paragraphs: [
+      'For most client work we act on your instructions rather than our own. Under India’s Digital Personal Data Protection Act, 2023, that makes you the Data Fiduciary for your customers’ personal data and us a Data Processor acting for you. You decide what is collected, why, and how long it is kept; we do what your agreement says and nothing beyond it.',
+      'Where that changes — for example if we ever offer something directly to your customers under our own name — we will say so plainly at the time and ask them ourselves. We will not quietly convert data you trusted us with into data we treat as ours.',
+    ],
+  },
+  {
     heading: 'Governing law',
     paragraphs: [
       'These terms are governed by the laws of India, and the courts at Delhi have jurisdiction over any dispute relating to this website.',
@@ -81,7 +103,7 @@ export default function TermsPage() {
         title="Terms of Use"
         description="The ground rules for using this website, its demos and its forms."
       />
-      <LegalBody updated="5 September 2026" sections={sections} />
+      <LegalBody updated="13 December 2026" sections={sections} />
     </PageShell>
   );
 }
